@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Painel · Nexo</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#07111E">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<script>try{var s=JSON.parse(localStorage.getItem('nexo.sessao'));if(!s)location.replace('index.html#entrar')}catch(e){location.replace('index.html#entrar')}</script>
+<link rel="preload" href="fonts/schibstedgrotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body class="app">
+
+<div class="a-faixa">Demonstração: tudo o que você faz aqui fica só neste navegador. <a href="index.html">Voltar ao site</a></div>
+
+<header class="a-topo">
+  <a class="marca" href="index.html" aria-label="Nexo, voltar ao site"><span>nexo</span><i></i></a>
+  <span class="a-proj" title="Projeto atual">loja-centro</span>
+  <div class="a-user">
+    <span class="a-nome" id="uNome"></span>
+    <button class="btn btn-g btn-s" type="button" id="sair">Sair</button>
+  </div>
+</header>
+
+<div class="a-corpo">
+  <nav class="a-lado" aria-label="Módulos">
+    <a href="#geral" data-v="geral">Visão geral</a>
+    <a href="#contas" data-v="contas">Contas</a>
+    <a href="#api" data-v="api">API</a>
+    <a href="#banco" data-v="banco">Banco de dados</a>
+    <a href="#arquivos" data-v="arquivos">Arquivos</a>
+    <a href="#webhooks" data-v="webhooks">Webhooks</a>
+    <a href="#config" data-v="config">Configurações</a>
+  </nav>
+
+  <main class="a-main">
+
+    <!-- VISÃO GERAL -->
+    <section class="a-view" data-view="geral" hidden>
+      <div class="a-cab"><div><h1 tabindex="-1">Visão geral</h1><p>Como o projeto está indo. Toque nos números, nos dias e nos endpoints.</p></div>
+        <div class="segc" role="group" aria-label="Período" id="gPer"><button type="button" aria-pressed="true" data-p="7">7 dias</button><button type="button" aria-pressed="false" data-p="14">14 dias</button><button type="button" aria-pressed="false" data-p="30">30 dias</button></div>
+      </div>
+      <div class="a-bv" id="boasVindas" hidden>
+        <div><b>Sua conta está pronta.</b> Comece criando uma chave de API ou cadastrando o primeiro usuário.</div>
+        <div class="a-bv-acoes"><a class="btn btn-p btn-s" href="#api">Criar chave</a><a class="btn btn-g btn-s" href="#contas">Novo usuário</a><button class="link" type="button" id="bvFechar">Dispensar</button></div>
+      </div>
+      <div class="a-kpis" id="kpis"></div>
+      <div class="a-card">
+        <div class="a-card-h"><h2 id="gTit">Requisições por dia</h2><span class="a-mut" id="gLeg"></span></div>
+        <div id="grGeral"></div>
+        <div class="a-dia" id="gDia" aria-live="polite"></div>
+      </div>
+      <div class="a-duas">
+        <div class="a-card">
+          <div class="a-card-h"><h2>Por endpoint</h2><span class="a-mut">toque para testar</span></div>
+          <div class="a-hbar" id="gEnd"></div>
+        </div>
+        <div class="a-card">
+          <div class="a-card-h"><h2>Atividade recente</h2><span class="a-mut" id="gAtivN"></span></div>
+          <ul class="a-ativ" id="gAtiv"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTAS -->
+    <section class="a-view" data-view="contas" hidden>
+      <div class="a-cab"><div><h1 tabindex="-1">Contas</h1><p id="cResumo"></p></div>
+        <button class="btn btn-p btn-s" type="button" id="cNovoBtn">Novo usuário</button></div>
+      <form class="a-card a-form-linha" id="cNovo" hidden novalidate>
+        <label class="campo"><span>Nome</span><input name="nome" required></label>
+        <label class="campo"><span>E-mail</span><input name="email" type="email" inputmode="email" required></label>
+        <label class="campo"><span>Acesso</span><select name="acesso"><option value="cliente">cliente</option><option value="editor">editor</option><option value="admin">admin</option></select></label>
+        <div class="a-form-acoes"><button class="btn btn-p btn-s" type="submit">Adicionar</button><button class="btn btn-g btn-s" type="button" id="cCancelar">Cancelar</button></div>
+        <em class="erro" id="cErro" hidden></em>
+      </form>
+      <div class="a-barra">
+        <input type="search" id="cBusca" placeholder="Buscar por nome ou e-mail" aria-label="Buscar usuários">
+        <select id="cStatus" aria-label="Filtrar por status"><option value="">Todos os status</option><option value="ativo">Ativos</option><option value="verificar">Aguardando e-mail</option><option value="bloqueado">Bloqueados</option></select>
+      </div>
+      <div class="a-card a-sem-pad"><div class="a-rol"><table class="a-tb fichas" id="cTab" data-f></table></div></div>
+      <div class="a-centro"><button class="btn btn-g btn-s" type="button" id="cMais" hidden>Ver mais</button></div>
+    </section>
+
+    <!-- API -->
+    <section class="a-view" data-view="api" hidden>
+      <div class="a-cab"><div><h1 tabindex="-1">API</h1><p>Chaves do projeto e um console para testar as chamadas.</p></div>
+        <button class="btn btn-p btn-s" type="button" id="kNovaBtn">Nova chave</button></div>
+      <form class="a-card a-form-linha" id="kNova" hidden novalidate>
+        <label class="campo"><span>Nome da chave</span><input name="nome" placeholder="ex.: app Android" required></label>
+        <fieldset class="campo a-perm"><legend>Permissões</legend>
+          <label class="check"><input type="checkbox" name="ler" checked><span>ler</span></label>
+          <label class="check"><input type="checkbox" name="escrever"><span>escrever</span></label>
+          <label class="check"><input type="checkbox" name="excluir"><span>excluir</span></label>
+        </fieldset>
+        <div class="a-form-acoes"><button class="btn btn-p btn-s" type="submit">Gerar chave</button><button class="btn btn-g btn-s" type="button" id="kCancelar">Cancelar</button></div>
+        <em class="erro" id="kErro" hidden></em>
+      </form>
+      <div class="a-card a-chave-nova" id="kMostra" hidden>
+        <p><b>Copie a chave agora.</b> Por segurança, ela não aparece de novo.</p>
+        <div class="a-copia"><code id="kValor"></code><button class="btn btn-p btn-s" type="button" id="kCopiar">Copiar</button></div>
+      </div>
+      <div class="a-card a-sem-pad"><div class="a-rol"><table class="a-tb fichas" id="kTab" data-f></table></div></div>
+
+      <div class="a-card a-console" id="console">
+        <div class="a-card-h"><h2>Console</h2><span class="a-mut">as chamadas mexem nos dados do projeto</span></div>
+        <div class="a-cons-form">
+          <label class="campo"><span>Endpoint</span><select id="apEnd"></select></label>
+          <label class="campo"><span>Chave</span><select id="apChave"></select></label>
+          <label class="campo a-cons-id" id="apIdC" hidden><span>ID</span><input id="apId"></label>
+          <label class="campo a-cons-corpo" id="apCorpoC" hidden><span>Corpo (JSON)</span><textarea id="apCorpo" rows="4" spellcheck="false"></textarea></label>
+          <button class="btn btn-p" type="button" id="apEnviar">Enviar</button>
+        </div>
+        <div class="a-req" id="apReq"></div>
+        <div class="a-resp" id="apResp" aria-live="polite"><span class="a-mut">A resposta aparece aqui.</span></div>
+      </div>
+    </section>
+
+    <!-- BANCO -->
+    <section class="a-view" data-view="banco" hidden>
+      <div class="a-cab"><div><h1 tabindex="-1">Banco de dados</h1><p>Tabelas do projeto e consultas SQL de leitura.</p></div></div>
+      <div class="a-banco">
+        <div class="a-card a-sem-pad a-tabelas" id="bTabelas" role="list"></div>
+        <div class="a-banco-main">
+          <div class="a-card">
+            <label class="campo"><span>Consulta</span><textarea id="bSql" rows="3" spellcheck="false"></textarea></label>
+            <div class="a-exemplos" id="bEx"></div>
+            <div class="a-form-acoes"><button class="btn btn-p btn-s" type="button" id="bRodar">Executar</button><span class="a-mut a-atalho">Ctrl + Enter</span></div>
+          </div>
+          <div class="a-card a-sem-pad">
+            <div class="a-res-h" id="bInfo"></div>
+            <div class="a-rol"><table class="a-tb" id="bRes"></table></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARQUIVOS -->
+    <section class="a-view" data-view="arquivos" hidden>
+      <div class="a-cab"><div><h1 tabindex="-1">Arquivos</h1><p>Envie arquivos de verdade: eles ficam só na memória desta página.</p></div></div>
+      <div class="a-card">
+        <div class="a-uso"><span id="fUsoTxt"></span><div class="a-uso-b"><i id="fUsoB"></i></div></div>
+        <label class="a-drop" id="fDrop"><input type="file" id="fInput" multiple><b>Arraste arquivos aqui</b><span>ou toque para escolher · até 50 MB cada</span></label>
+      </div>
+      <div class="a-card a-sem-pad"><div class="a-rol"><table class="a-tb fichas" id="fTab" data-f></table></div></div>
+    </section>
+
+    <!-- WEBHOOKS -->
+    <section class="a-view" data-view="webhooks" hidden>
+      <div class="a-cab"><div><h1 tabindex="-1">Webhooks</h1><p>Avise outros sistemas quando algo acontece no projeto.</p></div>
+        <button class="btn btn-p btn-s" type="button" id="wNovoBtn">Novo webhook</button></div>
+      <form class="a-card a-form-linha" id="wNovo" hidden novalidate>
+        <label class="campo a-larga"><span>URL de destino</span><input name="url" type="url" inputmode="url" placeholder="https://seu-sistema.com.br/webhook" required></label>
+        <div class="a-form-acoes"><button class="btn btn-p btn-s" type="submit">Adicionar</button><button class="btn btn-g btn-s" type="button" id="wCancelar">Cancelar</button></div>
+        <em class="erro" id="wErro" hidden></em>
+      </form>
+      <div id="wLista"></div>
+    </section>
+
+    <!-- CONFIG -->
+    <section class="a-view" data-view="config" hidden>
+      <div class="a-cab"><div><h1 tabindex="-1">Configurações</h1><p>Perfil e segurança da conta.</p></div></div>
+      <form class="a-card a-perfil" id="pForm" novalidate>
+        <h2>Perfil</h2>
+        <label class="campo"><span>Nome</span><input name="nome" required></label>
+        <label class="campo"><span>E-mail</span><input name="email" readonly></label>
+        <button class="btn btn-p btn-s" type="submit">Salvar</button>
+      </form>
+      <div class="a-card a-perfil">
+        <h2>Segurança</h2>
+        <div class="a-opcao"><div><b>Verificação em duas etapas</b><p>Pede um código no e-mail a cada login.</p></div><button class="tg" type="button" role="switch" aria-checked="false" id="p2fa" aria-label="Verificação em duas etapas"></button></div>
+        <div class="a-opcao"><div><b>Sessão atual</b><p id="pSessao"></p></div><button class="btn btn-g btn-s" type="button" id="pSair">Sair</button></div>
+        <div class="a-opcao"><div><b>Recomeçar a demonstração</b><p>Apaga usuários, chaves e arquivos criados aqui.</p></div><button class="btn btn-g btn-s" type="button" id="pReset">Apagar dados</button></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="js/base.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

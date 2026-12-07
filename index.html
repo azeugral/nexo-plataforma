@@ -28,8 +28,8 @@
       <a href="#duvidas">Dúvidas</a>
     </nav>
     <div class="nav-acoes">
-      <a class="entrar" href="#comecar">Entrar</a>
-      <a class="btn btn-p btn-s" href="#comecar">Criar conta</a>
+      <a class="entrar" href="#entrar" data-auth="login">Entrar</a>
+      <a class="btn btn-p btn-s nav-cta" href="#criar" data-auth="cadastro">Criar conta</a>
     </div>
   </div>
 </header>
@@ -53,8 +53,8 @@
     </div>
 
     <div class="hero-btns">
-      <a class="btn btn-p" href="#comecar">Criar conta</a>
-      <a class="btn btn-g" href="#como">Ver como funciona</a>
+      <a class="btn btn-p" href="#criar" data-auth="cadastro">Criar conta</a>
+      <button class="btn btn-g" type="button" data-demo>Testar o painel</button>
     </div>
   </div>
 </section>
@@ -145,15 +145,19 @@ nexo.banco.inserir(<span class="s">"pedidos"</span>, cliente=ana.id, total=<span
 <section class="sec" id="painel">
   <div class="wrap">
     <h2>Um painel para acompanhar tudo</h2>
-    <p class="lead">Requisições, erros e novos usuários do projeto num só lugar, atualizados a cada minuto.</p>
-    <div class="dash rev" aria-label="Exemplo do painel" role="img">
-      <aside class="dash-lado">
+    <p class="lead">Requisições, erros e novos usuários do projeto num só lugar. Troque a métrica, o período e toque nos dias.</p>
+    <div class="dash rev">
+      <nav class="dash-lado" aria-label="Módulos do painel de demonstração">
         <span class="dash-proj">loja-centro</span>
-        <span class="on">Visão geral</span><span>Contas</span><span>API</span><span>Banco de dados</span><span>Arquivos</span><span>Webhooks</span><span>Chaves</span>
-      </aside>
+        <button type="button" class="on" data-demo>Visão geral</button><button type="button" data-demo="#contas">Contas</button><button type="button" data-demo="#api">API</button><button type="button" data-demo="#banco">Banco de dados</button><button type="button" data-demo="#arquivos">Arquivos</button><button type="button" data-demo="#webhooks">Webhooks</button>
+      </nav>
       <div class="dash-main">
-        <div class="dash-topo"><b>Requisições nos últimos 14 dias</b><span>atualizado agora</span></div>
-        <div class="barras" id="barras"></div>
+        <div class="dash-topo">
+          <div class="segc" role="group" aria-label="Métrica" id="lpMet"><button type="button" aria-pressed="true" data-m="req">Requisições</button><button type="button" aria-pressed="false" data-m="err">Erros</button><button type="button" aria-pressed="false" data-m="nov">Novos usuários</button></div>
+          <div class="segc" role="group" aria-label="Período" id="lpPer"><button type="button" aria-pressed="false" data-p="7">7 dias</button><button type="button" aria-pressed="true" data-p="14">14 dias</button><button type="button" aria-pressed="false" data-p="30">30 dias</button></div>
+        </div>
+        <div id="lpGr"></div>
+        <p class="dash-dia" id="lpDia" aria-live="polite">Toque numa barra para ver o dia.</p>
         <div class="dash-tab">
           <div class="dt-h"><span>Evento</span><span>Origem</span><span>Quando</span></div>
           <div><span><em class="ok">201</em> conta criada</span><span>app web</span><span>há 2 min</span></div>
@@ -163,6 +167,7 @@ nexo.banco.inserir(<span class="s">"pedidos"</span>, cliente=ana.id, total=<span
         </div>
       </div>
     </div>
+    <div class="hero-btns"><button class="btn btn-p" type="button" data-demo>Abrir o painel de demonstração</button></div>
   </div>
 </section>
 
@@ -198,8 +203,8 @@ nexo.banco.inserir(<span class="s">"pedidos"</span>, cliente=ana.id, total=<span
     <h2>Crie a conta e faça a primeira chamada hoje</h2>
     <p class="lead">Um cadastro, um projeto, uma chave. O resto já está pronto.</p>
     <div class="hero-btns">
-      <a class="btn btn-p" href="#comecar">Criar conta</a>
-      <a class="btn btn-g" href="#comecar">Entrar</a>
+      <a class="btn btn-p" href="#criar" data-auth="cadastro">Criar conta</a>
+      <a class="btn btn-g" href="#entrar" data-auth="login">Entrar</a>
     </div>
   </div>
 </section>
@@ -213,6 +218,89 @@ nexo.banco.inserir(<span class="s">"pedidos"</span>, cliente=ana.id, total=<span
   </div>
 </footer>
 
+<dialog class="auth" id="auth" aria-label="Acesso à conta">
+  <div class="auth-in">
+    <button class="auth-x" type="button" aria-label="Fechar">Fechar</button>
+    <div class="auth-abas" role="tablist">
+      <button type="button" role="tab" data-modo="cadastro" aria-selected="true">Criar conta</button>
+      <button type="button" role="tab" data-modo="login" aria-selected="false">Entrar</button>
+    </div>
+
+    <form id="fCad" data-passo="cadastro" novalidate>
+      <h2 class="auth-tit">Crie a sua conta</h2>
+      <p class="auth-sub">Um cadastro dá acesso a todos os módulos.</p>
+      <label class="campo"><span>Nome completo</span><input name="nome" autocomplete="name" required><em class="erro" data-erro="nome" hidden></em></label>
+      <label class="campo"><span>E-mail</span><input name="email" type="email" autocomplete="email" inputmode="email" required><em class="erro" data-erro="email" hidden></em></label>
+      <div class="campo"><label for="cadSenha">Senha</label>
+        <div class="senha"><input id="cadSenha" name="senha" type="password" autocomplete="new-password" required><button type="button" class="ver-senha" aria-pressed="false">Mostrar</button></div>
+        <div class="forca" data-n="0"><i></i><i></i><i></i><i></i><span class="forca-txt"></span></div>
+        <ul class="regras"><li data-r="tam">8 caracteres</li><li data-r="num">um número</li><li data-r="mai">uma maiúscula</li><li data-r="sim">um símbolo (opcional)</li></ul>
+        <em class="erro" data-erro="senha" hidden></em></div>
+      <label class="check"><input type="checkbox" name="termos"><span>Li e aceito os termos de uso e a política de privacidade.</span></label>
+      <em class="erro" data-erro="termos" hidden></em>
+      <button class="btn btn-p btn-l" type="submit">Criar conta</button>
+      <div class="ou"><span>ou</span></div>
+      <button class="btn btn-g btn-l" type="button" data-demo>Entrar com a conta de demonstração</button>
+    </form>
+
+    <form id="fLogin" data-passo="login" novalidate hidden>
+      <h2 class="auth-tit">Entre na sua conta</h2>
+      <p class="auth-sub">Use o e-mail e a senha do cadastro.</p>
+      <label class="campo"><span>E-mail</span><input name="email" type="email" autocomplete="username" inputmode="email" required><em class="erro" data-erro="email" hidden></em></label>
+      <div class="campo"><label for="logSenha">Senha</label>
+        <div class="senha"><input id="logSenha" name="senha" type="password" autocomplete="current-password" required><button type="button" class="ver-senha" aria-pressed="false">Mostrar</button></div>
+        <em class="erro" data-erro="senha" hidden></em></div>
+      <div class="linha-l"><label class="check"><input type="checkbox" name="lembrar" checked><span>Manter conectado</span></label><button type="button" class="link" data-ir="recuperar">Esqueci a senha</button></div>
+      <button class="btn btn-p btn-l" type="submit">Entrar</button>
+      <div class="ou"><span>ou</span></div>
+      <button class="btn btn-g btn-l" type="button" data-demo>Entrar com a conta de demonstração</button>
+    </form>
+
+    <form id="fCod" data-passo="codigo" novalidate hidden>
+      <h2 class="auth-tit" id="codTit">Confirme o seu e-mail</h2>
+      <p class="auth-sub" id="codTxt"></p>
+      <div class="caixa" aria-label="E-mail simulado">
+        <div class="caixa-h"><span>Caixa de entrada (simulada)</span><span>agora</span></div>
+        <p><b id="caixaAssunto">Confirme o seu cadastro</b><br><span class="caixa-de">de nao-responda@nexo.app para <span id="caixaPara"></span></span></p>
+        <p>Seu código: <strong id="caixaCod"></strong></p>
+        <button type="button" class="link" id="usarCod">Usar este código</button>
+      </div>
+      <label class="campo"><span>Código de 6 dígitos</span><input name="codigo" class="cod-inp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required><em class="erro" data-erro="codigo" hidden></em></label>
+      <button class="btn btn-p btn-l" type="submit">Confirmar</button>
+      <div class="linha-l"><button type="button" class="link" data-ir="cadastro">Voltar</button><button type="button" class="link" id="reenviar">Reenviar código</button></div>
+    </form>
+
+    <form id="fRec" data-passo="recuperar" novalidate hidden>
+      <h2 class="auth-tit">Recuperar a senha</h2>
+      <p class="auth-sub">Mandamos um código para o e-mail da conta.</p>
+      <label class="campo"><span>E-mail</span><input name="email" type="email" autocomplete="email" inputmode="email" required><em class="erro" data-erro="email" hidden></em></label>
+      <button class="btn btn-p btn-l" type="submit">Enviar código</button>
+      <div class="linha-l"><button type="button" class="link" data-ir="login">Voltar para Entrar</button></div>
+    </form>
+
+    <form id="fNova" data-passo="novasenha" novalidate hidden>
+      <h2 class="auth-tit">Crie uma senha nova</h2>
+      <div class="campo"><label for="novaSenha">Nova senha</label>
+        <div class="senha"><input id="novaSenha" name="senha" type="password" autocomplete="new-password" required><button type="button" class="ver-senha" aria-pressed="false">Mostrar</button></div>
+        <div class="forca" data-n="0"><i></i><i></i><i></i><i></i><span class="forca-txt"></span></div>
+        <ul class="regras"><li data-r="tam">8 caracteres</li><li data-r="num">um número</li><li data-r="mai">uma maiúscula</li><li data-r="sim">um símbolo (opcional)</li></ul>
+        <em class="erro" data-erro="senha" hidden></em></div>
+      <button class="btn btn-p btn-l" type="submit">Salvar senha</button>
+    </form>
+
+    <div data-passo="pronto" class="pronto" hidden>
+      <span class="pronto-ok" aria-hidden="true"></span>
+      <h2 class="auth-tit" id="prontoTit">Tudo certo.</h2>
+      <p class="auth-sub">Abrindo o seu painel…</p>
+      <div class="prog-l"><i></i></div>
+    </div>
+
+    <p class="auth-nota">Demonstração: os dados ficam só neste navegador.</p>
+  </div>
+</dialog>
+
+<script src="js/base.js"></script>
+<script src="js/conta.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

@@ -79,10 +79,29 @@
     setTimeout(() => copiar.textContent = 'Copiar', 1800);
   });
 
-  /* barras do painel */
-  const alt = [38, 44, 41, 52, 49, 58, 55, 63, 60, 71, 68, 79, 84, 96];
-  const barras = document.getElementById('barras');
-  alt.forEach((h, k) => { const b = document.createElement('i'); b.style.height = h + '%'; b.style.transitionDelay = (k * 40) + 'ms'; barras.appendChild(b); });
+  /* gráfico da landing: métrica, período e dia clicáveis */
+  const serie = NX.series(), lp = { m: 'req', p: 14, k: null };
+  const lpGr = document.getElementById('lpGr'), lpDia = document.getElementById('lpDia');
+  function lpDesenhar() {
+    const fat = serie.slice(-lp.p), M = NX.metricas[lp.m];
+    if (lp.k == null || lp.k >= fat.length) lp.k = fat.length - 1;
+    NX.grafico(lpGr, { dados: fat.map(d => ({ rot: d.rot, v: d[lp.m] })), fmt: M.fmt, sel: lp.k, onSel: k => { lp.k = k; lpTexto(); } });
+    lpTexto();
+  }
+  function lpTexto() {
+    const d = serie.slice(-lp.p)[lp.k];
+    lpDia.innerHTML = `<b>${NX.fDiaLongo(d.data)}</b> · ${NX.fNum(d.req)} requisições · ${NX.fNum(d.err)} erros · ${NX.fNum(d.nov)} novos usuários`;
+  }
+  const seg = (id, chave, fn) => document.querySelectorAll(`#${id} button`).forEach(b => b.addEventListener('click', () => {
+    b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    fn(b.dataset[chave]); lpDesenhar();
+  }));
+  seg('lpMet', 'm', v => lp.m = v);
+  seg('lpPer', 'p', v => { lp.p = +v; lp.k = null; });
+  lpDesenhar();
+
+  NXConta.iniciar();
+  document.querySelectorAll('[data-demo]').forEach(b => { if (!b.closest('#auth')) b.addEventListener('click', () => NXConta.entrarDemo(b.dataset.demo || '')); });
 
   /* entrada ao rolar */
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
