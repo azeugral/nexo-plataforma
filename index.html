@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexo · Contas, APIs e banco de dados numa plataforma só</title>
+<meta name="description" content="Cadastre usuários, publique endpoints e guarde dados com a mesma conta, o mesmo painel e a mesma chave.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#07111E">
+<meta property="og:title" content="Nexo · Contas, APIs e banco de dados numa plataforma só">
+<meta property="og:description" content="Login, API e banco de dados no mesmo lugar. Prévia LRGZ.">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/schibstedgrotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ibmplexmono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="marca" href="#topo" aria-label="Nexo, início"><span>nexo</span><i></i></a>
+    <nav class="links" aria-label="Seções">
+      <a href="#modulos">Módulos</a>
+      <a href="#como">Como funciona</a>
+      <a href="#painel">Painel</a>
+      <a href="#seguranca">Segurança</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <div class="nav-acoes">
+      <a class="entrar" href="#comecar">Entrar</a>
+      <a class="btn btn-p btn-s" href="#comecar">Criar conta</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="topo">
+  <div class="hero-in">
+    <h1>Contas, APIs e banco de dados.<br>Uma plataforma só.</h1>
+    <p class="sub">Cadastre usuários, publique endpoints e guarde dados sem montar três sistemas diferentes. Mesma conta, mesmo painel, mesma chave.</p>
+
+    <div class="cmd" aria-label="Demonstração da barra de comando" role="img">
+      <div class="cmd-barra">
+        <span class="cmd-ico" aria-hidden="true">/</span>
+        <span class="cmd-txt" id="cmdTxt"></span><span class="cmd-cur" aria-hidden="true"></span>
+        <span class="cmd-tecla">Enter</span>
+      </div>
+      <div class="cmd-mod" id="cmdMod">
+        <span data-m="contas">Contas</span><span data-m="api">API</span><span data-m="banco">Banco de dados</span><span data-m="arquivos">Arquivos</span>
+      </div>
+      <div class="cmd-res" id="cmdRes"></div>
+    </div>
+
+    <div class="hero-btns">
+      <a class="btn btn-p" href="#comecar">Criar conta</a>
+      <a class="btn btn-g" href="#como">Ver como funciona</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="modulos">
+  <div class="wrap">
+    <h2>Tudo que o seu sistema precisa, no mesmo lugar</h2>
+    <p class="lead">Cada módulo funciona sozinho e conversa com os outros. O usuário que faz login é o mesmo que aparece no banco e nos registros da API.</p>
+    <div class="mods">
+      <article class="mod rev">
+        <h3>Contas e login</h3>
+        <p>Cadastro, login com e‑mail e senha, verificação em duas etapas, recuperação de senha e níveis de acesso.</p>
+        <code>auth.criarUsuario()</code>
+      </article>
+      <article class="mod rev">
+        <h3>API</h3>
+        <p>Endpoints REST com chave por projeto, limite de requisições e resposta em JSON. Documentação gerada junto.</p>
+        <code>GET /v1/pedidos</code>
+      </article>
+      <article class="mod rev">
+        <h3>Banco de dados</h3>
+        <p>Tabelas, consultas e relações sem servidor para manter. Backup automático e histórico de alterações.</p>
+        <code>select * from clientes</code>
+      </article>
+      <article class="mod rev">
+        <h3>Arquivos</h3>
+        <p>Envio de imagens, PDFs e planilhas com link seguro, pasta por usuário e permissão por arquivo.</p>
+        <code>arquivos.enviar()</code>
+      </article>
+      <article class="mod rev">
+        <h3>Painel</h3>
+        <p>Uso, erros e usuários ativos em tempo real. Você vê o que está acontecendo antes do cliente reclamar.</p>
+        <code>painel / uso</code>
+      </article>
+      <article class="mod rev">
+        <h3>Webhooks</h3>
+        <p>Avise outros sistemas quando algo acontece: conta criada, pagamento aprovado, arquivo enviado.</p>
+        <code>on("conta.criada")</code>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="como">
+  <div class="wrap">
+    <h2>Do cadastro à primeira chamada em poucos minutos</h2>
+    <div class="como">
+      <ol class="passos">
+        <li class="rev"><b>Crie a conta</b><span>Um cadastro só dá acesso a todos os módulos.</span></li>
+        <li class="rev"><b>Abra um projeto</b><span>Cada projeto tem banco, usuários e arquivos separados.</span></li>
+        <li class="rev"><b>Gere a chave</b><span>Escolha o que a chave pode ler e escrever.</span></li>
+        <li class="rev"><b>Faça a chamada</b><span>Use a linguagem que o seu time já usa.</span></li>
+      </ol>
+      <div class="codigo rev">
+        <div class="cod-abas" role="tablist">
+          <button role="tab" aria-selected="true" data-l="js">JavaScript</button>
+          <button role="tab" aria-selected="false" data-l="py">Python</button>
+          <button role="tab" aria-selected="false" data-l="curl">cURL</button>
+          <button class="copiar" type="button" id="copiar">Copiar</button>
+        </div>
+<pre data-l="js"><code><span class="k">import</span> { Nexo } <span class="k">from</span> <span class="s">"@nexo/sdk"</span>;
+
+<span class="k">const</span> nexo = <span class="k">new</span> Nexo(process.env.NEXO_CHAVE);
+
+<span class="c">// cria o usuário e já grava o primeiro pedido</span>
+<span class="k">const</span> ana = <span class="k">await</span> nexo.contas.criar({ email: <span class="s">"ana@empresa.com.br"</span> });
+<span class="k">await</span> nexo.banco.inserir(<span class="s">"pedidos"</span>, { cliente: ana.id, total: <span class="n">189.90</span> });</code></pre>
+<pre data-l="py" hidden><code><span class="k">from</span> nexo <span class="k">import</span> Nexo
+<span class="k">import</span> os
+
+nexo = Nexo(os.environ[<span class="s">"NEXO_CHAVE"</span>])
+
+<span class="c"># cria o usuário e já grava o primeiro pedido</span>
+ana = nexo.contas.criar(email=<span class="s">"ana@empresa.com.br"</span>)
+nexo.banco.inserir(<span class="s">"pedidos"</span>, cliente=ana.id, total=<span class="n">189.90</span>)</code></pre>
+<pre data-l="curl" hidden><code>curl https://api.nexo.app/v1/contas \
+  -H <span class="s">"Authorization: Bearer $NEXO_CHAVE"</span> \
+  -H <span class="s">"Content-Type: application/json"</span> \
+  -d <span class="s">'{"email":"ana@empresa.com.br"}'</span>
+
+<span class="c"># resposta: 201 Created</span>
+{ <span class="s">"id"</span>: <span class="s">"usr_8f2k1"</span>, <span class="s">"status"</span>: <span class="s">"verificar_email"</span> }</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="painel">
+  <div class="wrap">
+    <h2>Um painel para acompanhar tudo</h2>
+    <p class="lead">Requisições, erros e novos usuários do projeto num só lugar, atualizados a cada minuto.</p>
+    <div class="dash rev" aria-label="Exemplo do painel" role="img">
+      <aside class="dash-lado">
+        <span class="dash-proj">loja-centro</span>
+        <span class="on">Visão geral</span><span>Contas</span><span>API</span><span>Banco de dados</span><span>Arquivos</span><span>Webhooks</span><span>Chaves</span>
+      </aside>
+      <div class="dash-main">
+        <div class="dash-topo"><b>Requisições nos últimos 14 dias</b><span>atualizado agora</span></div>
+        <div class="barras" id="barras"></div>
+        <div class="dash-tab">
+          <div class="dt-h"><span>Evento</span><span>Origem</span><span>Quando</span></div>
+          <div><span><em class="ok">201</em> conta criada</span><span>app web</span><span>há 2 min</span></div>
+          <div><span><em class="ok">200</em> GET /v1/pedidos</span><span>app Android</span><span>há 3 min</span></div>
+          <div><span><em class="er">429</em> limite da chave</span><span>integração ERP</span><span>há 11 min</span></div>
+          <div><span><em class="ok">200</em> arquivo enviado</span><span>app web</span><span>há 14 min</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="seguranca">
+  <div class="wrap">
+    <h2>Seus dados com regra, do login ao backup</h2>
+    <div class="seg">
+      <div class="rev"><h3>Senhas protegidas</h3><p>Guardadas com hash forte. Nem a equipe consegue ler.</p></div>
+      <div class="rev"><h3>Duas etapas</h3><p>Código por aplicativo autenticador ou e-mail no login.</p></div>
+      <div class="rev"><h3>Chave com permissão</h3><p>Cada chave só faz o que você liberou, e pode ser revogada na hora.</p></div>
+      <div class="rev"><h3>Backup diário</h3><p>Cópia automática do banco com restauração pelo painel.</p></div>
+      <div class="rev"><h3>Registro de acesso</h3><p>Quem entrou, de onde e o que alterou, guardado por projeto.</p></div>
+      <div class="rev"><h3>Conexão criptografada</h3><p>Todo tráfego passa por HTTPS, da API ao painel.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="duvidas">
+  <div class="wrap estreito">
+    <h2>Dúvidas comuns</h2>
+    <div class="faq">
+      <details class="rev"><summary>Preciso usar todos os módulos?</summary><p>Não. Você ativa só o que precisa e liga os outros quando quiser, sem migrar nada.</p></details>
+      <details class="rev"><summary>Funciona com o sistema que eu já tenho?</summary><p>Sim. A API e os webhooks conversam com qualquer linguagem que faça uma requisição HTTP.</p></details>
+      <details class="rev"><summary>Consigo levar os meus dados para fora?</summary><p>Sim. O banco e os arquivos podem ser exportados a qualquer momento pelo painel.</p></details>
+      <details class="rev"><summary>Tem documentação?</summary><p>Cada endpoint tem exemplo em JavaScript, Python e cURL, gerado junto com o projeto.</p></details>
+      <details class="rev"><summary>Como falo com o suporte?</summary><p>Pelo próprio painel, com o projeto e o erro já anexados ao chamado.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec final" id="comecar">
+  <div class="wrap">
+    <h2>Crie a conta e faça a primeira chamada hoje</h2>
+    <p class="lead">Um cadastro, um projeto, uma chave. O resto já está pronto.</p>
+    <div class="hero-btns">
+      <a class="btn btn-p" href="#comecar">Criar conta</a>
+      <a class="btn btn-g" href="#comecar">Entrar</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap rod-in">
+    <a class="marca" href="#topo" aria-label="Nexo, início"><span>nexo</span><i></i></a>
+    <nav aria-label="Rodapé"><a href="#modulos">Módulos</a><a href="#como">Documentação</a><a href="#seguranca">Segurança</a><a href="#duvidas">Suporte</a></nav>
+    <p>© 2026 Nexo · Site por <a href="https://lrgz.com.br">L R G Z</a></p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
